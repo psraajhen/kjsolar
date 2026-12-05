@@ -2,7 +2,8 @@
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const fmt = (n, d = 0) => n.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const T = s => (window.KJ ? window.KJ.t(s) : s);
+  const fmt = (n, d = 0) => n.toLocaleString(window.KJ ? window.KJ.locale() : 'de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   $('#year').textContent = new Date().getFullYear();
@@ -20,7 +21,8 @@
 
   /* ---------- Reveal + counters ---------- */
   const countUp = el => {
-    const target = +el.dataset.count, pre = el.dataset.prefix ? el.dataset.prefix.replace('&gt;', '>') : '', suf = el.dataset.suffix || '';
+    el.dataset.done = '1';
+    const target = +el.dataset.count, pre = el.dataset.prefix ? el.dataset.prefix.replace('&gt;', '>') : '', suf = T(el.dataset.suffix || '');
     const t0 = performance.now(), dur = 1400;
     const step = t => {
       const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
@@ -38,6 +40,7 @@
     });
   }, { threshold: .15 });
   $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 5) * 70 + 'ms'; io.observe(el); });
+  document.addEventListener('langchange', () => $$('[data-count][data-done]').forEach(countUp));
 
   /* ---------- Range fill ---------- */
   const fill = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min)) * 100 + '%');
@@ -143,15 +146,15 @@
       const g = s.exp - s.imp;
       $('#v-grid').textContent = (g > .05 ? '↑ ' : g < -.05 ? '↓ ' : '') + kw(Math.abs(g));
       const aut = s.load > 0 ? Math.round((1 - s.imp / s.load) * 100) : 100;
-      $('#v-autark').textContent = 'Autarkie ' + aut + ' %';
-      $('#v-car').textContent = s.carL ? `🚗 Wallbox lädt: ${kw(s.carL)}` : '🚗 Wallbox: aus';
+      $('#v-autark').textContent = T('Autarkie ') + aut + ' %';
+      $('#v-car').textContent = s.carL ? T('🚗 Wallbox lädt: ') + kw(s.carL) : T('🚗 Wallbox: aus');
       for (const [k, r] of Object.entries(routes)) r.path.classList.toggle('on', s[k] > .05);
       // mobile readout mirrors the diagram
       $('#m-pv').textContent = $('#v-pv').textContent;
       $('#m-house').textContent = $('#v-house').textContent;
       $('#m-bat').textContent = $('#v-bat').textContent;
       $('#m-grid').textContent = $('#v-grid').textContent;
-      $('#m-autark').textContent = aut + ' %' + (s.carL ? ' · Auto lädt' : '');
+      $('#m-autark').textContent = aut + ' %' + (s.carL ? T(' · Auto lädt') : '');
     };
 
     // particle animation
@@ -182,9 +185,12 @@
     slider.addEventListener('input', render);
     carT.addEventListener('change', rebuild);
     let playing = null;
-    $('#playBtn').addEventListener('click', e => {
-      if (playing) { clearInterval(playing); playing = null; e.target.textContent = '▶ Tag abspielen'; return; }
-      e.target.textContent = '⏸ Pause';
+    const playBtn = $('#playBtn');
+    const playLabel = () => { playBtn.textContent = T(playing ? '⏸ Pause' : '▶ Tag abspielen'); };
+    document.addEventListener('langchange', () => { render(); playLabel(); });
+    playBtn.addEventListener('click', () => {
+      if (playing) { clearInterval(playing); playing = null; playLabel(); return; }
+      playing = true; playLabel();
       playing = setInterval(() => {
         slider.value = (+slider.value + .25) % 24; fill(slider); render();
       }, 120);
@@ -233,10 +239,11 @@
       const max = vals[19];
       [...chart.children].forEach((d, i) => {
         d.style.height = (vals[i] / max * 100) + '%';
-        d.dataset.t = `Jahr ${i + 1}: ${fmt(Math.round(vals[i]))} €`;
+        d.dataset.t = `${T('Jahr')} ${i + 1}: ${fmt(Math.round(vals[i]))} €`;
       });
     }
     [cons, roof, price, bat, ev].forEach(el => el.addEventListener('input', update));
+    document.addEventListener('langchange', update);
     update();
   }
 
@@ -247,6 +254,6 @@
     const d = Object.fromEntries(new FormData(form));
     const body = `Name: ${d.name}\nTelefon: ${d.phone || '-'}\nE-Mail: ${d.email}\nInteresse: ${d.interest}\nJahresverbrauch: ${d.consumption || '-'} kWh\n\n${d.message || ''}`;
     location.href = `mailto:info@kjsolar.de?subject=${encodeURIComponent('Beratungsanfrage: ' + d.interest)}&body=${encodeURIComponent(body)}`;
-    $('#formNote').textContent = 'Vielen Dank! Ihr E-Mail-Programm wurde geöffnet – bitte senden Sie die Nachricht ab.';
+    $('#formNote').textContent = T('Vielen Dank! Ihr E-Mail-Programm wurde geöffnet – bitte senden Sie die Nachricht ab.');
   });
 })();

@@ -63,7 +63,7 @@ h3{font-size:1.15rem;font-weight:700}
 .hero__facts strong{display:block;font-size:2rem;font-weight:800;color:var(--sun)}
 .hero__facts span{font-size:.85rem;color:#94a3b8}
 .hero-house{width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
-.sun-rot{transform-origin:340px 70px;animation:spin 40s linear infinite}
+.sun-rot{transform-origin:450px 70px;animation:spin 40s linear infinite}
 .rays line{stroke:#FDB813;stroke-width:2;stroke-dasharray:6 10;opacity:.7;animation:dash 1.2s linear infinite}
 .panel-shine{opacity:0;animation:shine 4s ease-in-out infinite}
 .win{fill:#fde68a;animation:flick 6s ease-in-out infinite}
@@ -307,3 +307,22 @@ a[href^="mailto"],a[href^="tel"]{word-break:break-word}
   .benefit__icon{grid-row:span 2;width:52px;height:52px;margin:0;font-size:1.6rem}
   .benefit p{margin-top:.1rem;font-size:.88rem}
 }
+
+/* ===== hero house v2 ===== */
+.hero-house{overflow:visible}
+.cloud{animation:drift 18s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:26s;animation-delay:-6s}
+.panel-sweep{animation:sweep 4.5s ease-in-out infinite}
+.flowline{fill:none;stroke-width:2.5;stroke-dasharray:5 7;stroke-linecap:round;animation:dash 1s linear infinite;opacity:.9}
+.led{animation:charge 1.6s ease-in-out infinite}
+.bat-bar.b3{animation-delay:.8s}
+.car{animation:bob 3s ease-in-out infinite}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes sweep{0%{transform:skewX(-30deg) translateX(0)}60%,100%{transform:skewX(-30deg) translateX(420px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+
+/* ===== language switch ===== */
+.lang{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;margin-left:1rem;flex-shrink:0}
+.lang button{background:none;border:0;color:#cbd5e1;font:inherit;font-size:.8rem;font-weight:700;padding:.35rem .6rem;border-radius:999px;cursor:pointer;letter-spacing:.04em}
+.lang button.is-active{background:var(--sun);color:var(--ink)}
+@media(max-width:960px){.lang{margin-left:auto;margin-right:.9rem}}
