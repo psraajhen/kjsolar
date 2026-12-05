@@ -1,4 +1,4 @@
-/* KJ Solar – interactions */
+/* Elektrotechnik Vesselinov – interactions */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];

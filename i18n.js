@@ -1,8 +1,8 @@
-/* KJ Solar – language switch (German default, English) */
+/* Elektrotechnik Vesselinov – language switch (German default, English) */
 (() => {
   const EN = {
-    'KJ Solar – Ihr Elektromeisterbetrieb für Solar- und Elektrotechnik': 'KJ Solar – Your master electricians for solar and electrical engineering',
-    'KJ Solar aus Unterföhring bei München: Photovoltaik, Batteriespeicher, E-Mobilität und Elektrotechnik – Beratung, Planung, Montage und Service aus einer Hand.': 'KJ Solar from Unterföhring near Munich: photovoltaics, battery storage, e-mobility and electrical engineering – consulting, planning, installation and service from a single source.',
+    'Elektrotechnik Vesselinov – Ihr Elektromeisterbetrieb für Solar- und Elektrotechnik': 'Elektrotechnik Vesselinov – Your master electricians for solar and electrical engineering',
+    'Elektrotechnik Vesselinov aus Unterföhring bei München: Photovoltaik, Batteriespeicher, E-Mobilität und Elektrotechnik – Beratung, Planung, Montage und Service aus einer Hand.': 'Elektrotechnik Vesselinov from Unterföhring near Munich: photovoltaics, battery storage, e-mobility and electrical engineering – consulting, planning, installation and service from a single source.',
     'Leistungen': 'Services',
     "So funktioniert's": 'How it works',
     'Ersparnis-Rechner': 'Savings calculator',
@@ -124,7 +124,7 @@
     'Stand laut bisheriger Website. Die Sätze werden regelmäßig von der Bundesnetzagentur angepasst.': 'As stated on the previous website. Rates are adjusted regularly by the Federal Network Agency.',
     'pro kWh bis 10 kWp': 'per kWh up to 10 kWp',
     'pro kWh über 10 kWp': 'per kWh above 10 kWp',
-    'KJ Solar ist ein Elektromeisterbetrieb mit langjähriger Erfahrung in Elektro- und Solartechnik.': 'KJ Solar is a master electricians’ business with many years of experience in electrical and solar engineering.',
+    'Elektrotechnik Vesselinov ist ein Elektromeisterbetrieb mit langjähriger Erfahrung in Elektro- und Solartechnik.': 'Elektrotechnik Vesselinov is a master electricians’ business with many years of experience in electrical and solar engineering.',
     'Unsere Kompetenz': 'Our expertise',
     'Wir arbeiten nach DIN-VDE-Normen und halten unser Team durch Schulungen und Webinare stets auf dem neuesten Stand.': 'We work to DIN VDE standards and keep our team up to date with training and webinars.',
     'Unsere Vision': 'Our vision',
@@ -166,7 +166,7 @@
     'Impressum': 'Legal notice',
     'Datenschutz': 'Privacy',
     // attributes
-    'KJ Solar Startseite': 'KJ Solar home',
+    'Elektrotechnik Vesselinov Startseite': 'Elektrotechnik Vesselinov home',
     'Sprache': 'Language',
     'Menü öffnen': 'Open menu',
     'Haus mit Solaranlage, Speicher und E-Auto': 'House with solar system, battery and electric car',
@@ -197,7 +197,7 @@
   // remember original German text nodes + attributes once
   const textNodes = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: n => (n.parentElement && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName) && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+    acceptNode: n => (n.parentElement && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName) && !n.parentElement.closest('[translate="no"]') && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
   });
   while (walker.nextNode()) textNodes.push({ node: walker.currentNode, de: walker.currentNode.nodeValue });
   const attrs = [];

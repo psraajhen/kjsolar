@@ -326,3 +326,9 @@ a[href^="mailto"],a[href^="tel"]{word-break:break-word}
 .lang button{background:none;border:0;color:#cbd5e1;font:inherit;font-size:.8rem;font-weight:700;padding:.35rem .6rem;border-radius:999px;cursor:pointer;letter-spacing:.04em}
 .lang button.is-active{background:var(--sun);color:var(--ink)}
 @media(max-width:960px){.lang{margin-left:auto;margin-right:.9rem}}
+
+/* ===== wordmark ===== */
+.logo__text{display:flex;flex-direction:column;line-height:1.02}
+.logo__text small{font-size:.58em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#cbd5e1}
+.logo__text b{font-weight:800}
+@media(max-width:400px){.logo{font-size:1.05rem}.logo__mark{width:24px;height:24px}.lang{margin-right:.5rem}.lang button{padding:.3rem .45rem}}

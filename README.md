@@ -1,4 +1,4 @@
-# KJ Solar – Website
+# Elektrotechnik Vesselinov – Website
 
 Modern, responsive one-page redesign of [kjsolar.de](https://www.kjsolar.de/).
 
