@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KJ Solar – Ihr Elektromeisterbetrieb für Solar- und Elektrotechnik</title>
+  <meta name="description" content="KJ Solar aus Unterföhring bei München: Photovoltaik, Batteriespeicher, E-Mobilität und Elektrotechnik – Beratung, Planung, Montage und Service aus einer Hand.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="logo" aria-label="KJ Solar Startseite">
+      <svg viewBox="0 0 40 40" class="logo__mark" aria-hidden="true">
+        <circle cx="20" cy="20" r="8" fill="#FDB813"/>
+        <g stroke="#FDB813" stroke-width="2.5" stroke-linecap="round">
+          <line x1="20" y1="3" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="37"/>
+          <line x1="3" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="37" y2="20"/>
+          <line x1="8" y1="8" x2="11.5" y2="11.5"/><line x1="28.5" y1="28.5" x2="32" y2="32"/>
+          <line x1="8" y1="32" x2="11.5" y2="28.5"/><line x1="28.5" y1="11.5" x2="32" y2="8"/>
+        </g>
+      </svg>
+      <span>KJ<b>Solar</b></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#energiefluss">So funktioniert's</a>
+      <a href="#rechner">Ersparnis-Rechner</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="https://www.swkbank.de/solarkredit" target="_blank" rel="noopener">Finanzieren</a>
+      <a href="#kontakt" class="btn btn--primary btn--sm">Beratung buchen</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas id="heroCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+  <div class="container hero__inner">
+    <div class="hero__text reveal">
+      <span class="pill">⚡ Elektromeisterbetrieb · Unterföhring bei München</span>
+      <h1>Ihr eigener Strom.<br><span class="grad">Vom eigenen Dach.</span></h1>
+      <p class="lead">Photovoltaik, Batteriespeicher, E-Mobilität und Elektrotechnik – Beratung, Planung, Montage, Inbetriebnahme und Service aus einer Hand. Deutschlandweit.</p>
+      <div class="hero__cta">
+        <a href="#rechner" class="btn btn--primary">Ersparnis berechnen</a>
+        <a href="#kontakt" class="btn btn--ghost">Kostenlose Beratung</a>
+      </div>
+      <ul class="hero__facts">
+        <li><strong data-count="90" data-suffix="%">0%</strong><span>bis zu weniger Stromkosten</span></li>
+        <li><strong data-count="24" data-suffix=" h">0 h</strong><span>Rückruf nach Anfrage</span></li>
+        <li><strong data-count="10" data-prefix="&gt;" data-suffix=" J.">0</strong><span>Erfahrung Elektrotechnik</span></li>
+      </ul>
+    </div>
+    <div class="hero__visual reveal" aria-hidden="true">
+      <svg viewBox="0 0 420 360" class="hero-house">
+        <defs>
+          <linearGradient id="panelG" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0f172a"/>
+          </linearGradient>
+          <radialGradient id="sunG"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FDB813"/></radialGradient>
+        </defs>
+        <g class="sun-rot">
+          <circle cx="340" cy="70" r="34" fill="url(#sunG)"/>
+          <g stroke="#FDB813" stroke-width="4" stroke-linecap="round" opacity=".8">
+            <line x1="340" y1="18" x2="340" y2="6"/><line x1="340" y1="122" x2="340" y2="134"/>
+            <line x1="288" y1="70" x2="276" y2="70"/><line x1="392" y1="70" x2="404" y2="70"/>
+            <line x1="303" y1="33" x2="295" y2="25"/><line x1="377" y1="107" x2="385" y2="115"/>
+            <line x1="303" y1="107" x2="295" y2="115"/><line x1="377" y1="33" x2="385" y2="25"/>
+          </g>
+        </g>
+        <g class="rays">
+          <line x1="310" y1="100" x2="230" y2="150"/><line x1="320" y1="110" x2="260" y2="170"/><line x1="300" y1="95" x2="190" y2="140"/>
+        </g>
+        <polygon points="60,200 210,90 360,200" fill="#334155"/>
+        <g transform="translate(0,0)">
+          <polygon points="95,186 210,102 325,186" fill="url(#panelG)"/>
+          <g stroke="#60a5fa" stroke-width="1" opacity=".55">
+            <line x1="152" y1="144" x2="268" y2="144"/>
+            <line x1="124" y1="165" x2="296" y2="165"/>
+            <line x1="172" y1="186" x2="191" y2="116"/><line x1="248" y1="186" x2="229" y2="116"/>
+            <line x1="210" y1="186" x2="210" y2="102"/>
+          </g>
+          <polygon class="panel-shine" points="95,186 210,102 325,186" fill="#fff"/>
+        </g>
+        <rect x="80" y="200" width="260" height="140" fill="#f8fafc" stroke="#e2e8f0"/>
+        <rect x="110" y="230" width="50" height="45" rx="3" class="win"/>
+        <rect x="260" y="230" width="50" height="45" rx="3" class="win"/>
+        <rect x="185" y="260" width="50" height="80" rx="3" fill="#475569"/>
+        <rect x="20" y="300" width="44" height="40" rx="6" fill="#0ea5e9"/>
+        <rect x="28" y="308" width="28" height="6" rx="2" fill="#bae6fd"/>
+        <rect x="28" y="318" width="28" height="6" rx="2" fill="#bae6fd" class="bat-bar"/>
+        <rect x="28" y="328" width="28" height="6" rx="2" fill="#bae6fd" class="bat-bar b2"/>
+        <line x1="0" y1="340" x2="420" y2="340" stroke="#cbd5e1" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+  <a href="#vorteile" class="scroll-hint" aria-label="Weiter scrollen"><span></span></a>
+</section>
+
+<!-- ============ PROMO ============ -->
+<div class="promo">
+  <div class="container promo__inner">
+    <span>☀️ <strong>1.000 € Rabatt</strong> beim Buchen unseres Solar-Services – jetzt Beratungstermin sichern.</span>
+    <a href="#kontakt">Termin anfragen →</a>
+  </div>
+</div>
+
+<!-- ============ VORTEILE ============ -->
+<section class="section" id="vorteile">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Warum Photovoltaik?</span>
+      <h2>Fünf gute Gründe für Solarstrom</h2>
+    </div>
+    <div class="benefits">
+      <article class="benefit reveal">
+        <div class="benefit__icon">🌍</div><h3>Klima schützen</h3>
+        <p>Sauberer Strom ohne CO₂-Ausstoß direkt vom eigenen Dach.</p>
+      </article>
+      <article class="benefit reveal">
+        <div class="benefit__icon">☀️</div><h3>Sonne nutzen</h3>
+        <p>Eine kostenlose Energiequelle, die jeden Tag neu liefert.</p>
+      </article>
+      <article class="benefit reveal">
+        <div class="benefit__icon">💶</div><h3>50–90 % sparen</h3>
+        <p>Deutlich niedrigere Stromrechnung durch hohen Eigenverbrauch.</p>
+      </article>
+      <article class="benefit reveal">
+        <div class="benefit__icon">🔌</div><h3>Einspeisevergütung</h3>
+        <p>Überschüssigen Strom ins Netz einspeisen und vergütet bekommen.</p>
+      </article>
+      <article class="benefit reveal">
+        <div class="benefit__icon">🏡</div><h3>Wert steigern</h3>
+        <p>Eine PV-Anlage erhöht den Wert Ihrer Immobilie.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENERGIEFLUSS ============ -->
+<section class="section section--dark" id="energiefluss">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Interaktiv</span>
+      <h2>So fließt Ihre Energie – rund um die Uhr</h2>
+      <p>Ziehen Sie den Regler, um zu sehen, wie Solaranlage, Speicher, Haus, Wallbox und Netz im Tagesverlauf zusammenspielen.</p>
+    </div>
+
+    <div class="flow reveal">
+      <div class="flow__stage">
+        <svg viewBox="0 0 800 440" id="flowSvg" role="img" aria-label="Energiefluss-Diagramm">
+          <defs>
+            <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect id="sky" x="0" y="0" width="800" height="440" rx="20" fill="#0b1e3f"/>
+          <g id="stars" opacity="0"></g>
+          <circle id="flowSun" cx="400" cy="60" r="26" fill="#FDB813" filter="url(#glow)"/>
+          <circle id="flowMoon" cx="400" cy="60" r="18" fill="#e2e8f0" opacity="0"/>
+
+          <!-- paths -->
+          <path id="p-pv-house"   class="fpath" d="M400 150 L400 260"/>
+          <path id="p-pv-bat"     class="fpath" d="M370 140 C 260 160, 200 220, 160 300"/>
+          <path id="p-pv-grid"    class="fpath" d="M430 140 C 540 160, 600 220, 640 300"/>
+          <path id="p-bat-house"  class="fpath" d="M200 330 L340 320"/>
+          <path id="p-grid-house" class="fpath" d="M600 330 L460 320"/>
+          <path id="p-house-car"  class="fpath" d="M400 370 L400 405"/>
+
+          <!-- nodes -->
+          <g class="node" transform="translate(400,125)">
+            <rect x="-70" y="-26" width="140" height="52" rx="12" fill="#1e3a8a" stroke="#60a5fa"/>
+            <text y="-4" class="ntitle">Solaranlage</text><text y="14" class="nval" id="v-pv">0,0 kW</text>
+          </g>
+          <g class="node" transform="translate(150,330)">
+            <rect x="-70" y="-30" width="140" height="60" rx="12" fill="#0c4a6e" stroke="#38bdf8"/>
+            <text y="-8" class="ntitle">Speicher</text><text y="10" class="nval" id="v-bat">50 %</text>
+            <rect x="-50" y="16" width="100" height="6" rx="3" fill="#164e63"/>
+            <rect x="-50" y="16" width="50" height="6" rx="3" fill="#22d3ee" id="batFill"/>
+          </g>
+          <g class="node" transform="translate(400,320)">
+            <rect x="-70" y="-50" width="140" height="100" rx="14" fill="#f8fafc"/>
+            <polygon points="-80,-48 0,-92 80,-48" fill="#f8fafc"/>
+            <text y="-12" class="ntitle dark">Haus</text><text y="8" class="nval dark" id="v-house">0,0 kW</text>
+            <text y="30" class="nsub" id="v-autark">Autarkie 0 %</text>
+          </g>
+          <g class="node" transform="translate(650,330)">
+            <rect x="-70" y="-30" width="140" height="60" rx="12" fill="#3f3f46" stroke="#a1a1aa"/>
+            <text y="-6" class="ntitle">Stromnetz</text><text y="14" class="nval" id="v-grid">0,0 kW</text>
+          </g>
+          <g class="node" transform="translate(400,420)">
+            <text class="nsub light" id="v-car">🚗 Wallbox: aus</text>
+          </g>
+          <g id="particles"></g>
+        </svg>
+      </div>
+      <div class="flow__stats" aria-live="polite">
+        <div class="fstat"><span>☀️ Solar</span><strong id="m-pv">–</strong></div>
+        <div class="fstat"><span>🏠 Haus</span><strong id="m-house">–</strong></div>
+        <div class="fstat"><span>🔋 Speicher</span><strong id="m-bat">–</strong></div>
+        <div class="fstat"><span>🔌 Netz</span><strong id="m-grid">–</strong></div>
+        <div class="fstat fstat--wide"><span>Autarkie</span><strong id="m-autark">–</strong></div>
+      </div>
+      <div class="flow__controls">
+        <label for="timeSlider">Uhrzeit: <strong id="timeLabel">12:00</strong></label>
+        <input type="range" id="timeSlider" min="0" max="23.75" step="0.25" value="12">
+        <div class="flow__ticks"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="flow__btns">
+          <button class="chip" id="playBtn">▶ Tag abspielen</button>
+          <label class="chip chip--toggle"><input type="checkbox" id="carToggle" checked> E-Auto laden</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEISTUNGEN ============ -->
+<section class="section" id="leistungen">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Unsere Leistungen</span>
+      <h2>Alles aus einer Hand</h2>
+      <p>Von der ersten Beratung über Planung und Montage bis zur Anmeldung beim Netzbetreiber und dem Monitoring per App.</p>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button class="tab is-active" role="tab" data-tab="pv">☀️ Photovoltaik</button>
+      <button class="tab" role="tab" data-tab="bat">🔋 Speicher</button>
+      <button class="tab" role="tab" data-tab="emob">🚗 E-Mobilität</button>
+      <button class="tab" role="tab" data-tab="elek">⚡ Elektrotechnik</button>
+    </div>
+    <div class="panels reveal">
+      <article class="panel is-active" id="tab-pv">
+        <div class="panel__img" style="background-image:url('https://images.squarespace-cdn.com/content/v1/64a2edc26310e3439d94d603/27124aed-6478-48e6-9884-a0c5997b39cb/First+page+pictures+solar+2.jpg?format=1000w')"></div>
+        <div class="panel__body">
+          <h3>Photovoltaikanlage</h3>
+          <p>Solaranlagen für Eigenheim und Gewerbe. In Kombination mit einem Batteriespeicher decken Sie bis zu 90 % Ihres Energiebedarfs selbst. Mit Express-Service deutschlandweit.</p>
+          <ul class="checks">
+            <li>Beratung, Planung und Verkauf</li>
+            <li>Abwicklung und fachgerechte Montage</li>
+            <li>Anschluss Batterie an Wechselrichter</li>
+            <li>Einrichtung des Wechselrichters</li>
+            <li>Überwachung per App</li>
+            <li>Anmeldung beim Netzbetreiber</li>
+          </ul>
+        </div>
+      </article>
+      <article class="panel" id="tab-bat">
+        <div class="panel__img" style="background-image:url('https://images.squarespace-cdn.com/content/v1/64a2edc26310e3439d94d603/87339bfe-5948-4f93-8a21-1e18ad547cc8/Battery+huawei.jpg?format=1000w')"></div>
+        <div class="panel__body">
+          <h3>Speichersysteme</h3>
+          <p>Ein Batteriespeicher hält den Sonnenstrom vom Tag für den Abend und die Nacht bereit – so werden Sie unabhängiger vom Netz.</p>
+          <ul class="checks">
+            <li>Installation des Batteriespeichers</li>
+            <li>Anschluss an den Wechselrichter</li>
+            <li>Backup-Box für Notstrom</li>
+            <li>Konfiguration von Batterie und Notstrom per App</li>
+          </ul>
+        </div>
+      </article>
+      <article class="panel" id="tab-emob">
+        <div class="panel__img" style="background-image:url('https://images.squarespace-cdn.com/content/v1/64a2edc26310e3439d94d603/204f0d89-6867-4ad7-b51f-16c5ae043965/E-mobility+website.jpg?format=1000w')"></div>
+        <div class="panel__body">
+          <h3>E-Mobilität</h3>
+          <p>Laden Sie Ihr Elektroauto mit eigenem Solarstrom – günstig und klimafreundlich.</p>
+          <ul class="checks">
+            <li>Beratung zur Energieeffizienz</li>
+            <li>Beratung zu Fördermöglichkeiten</li>
+            <li>Herstellerunabhängige Produktauswahl</li>
+            <li>Netzanschluss</li>
+            <li>Installation und Konfiguration der Wallbox</li>
+            <li>Wartung vor Ort</li>
+          </ul>
+        </div>
+      </article>
+      <article class="panel" id="tab-elek">
+        <div class="panel__img" style="background-image:url('https://images.squarespace-cdn.com/content/v1/64a2edc26310e3439d94d603/c2d8a159-6d20-4522-ab8b-9c7e2ea2b06d/elektrotechnik+Website.jpg?format=1000w')"></div>
+        <div class="panel__body">
+          <h3>Elektrotechnik</h3>
+          <p>Elektroarbeiten von der Planung bis zur Inbetriebnahme und Wartung – mit über 10 Jahren Erfahrung als Meisterbetrieb.</p>
+          <ul class="checks cols">
+            <li>Wärmepumpen</li>
+            <li>DGUV V3 Prüfung</li>
+            <li>Zählerschrankbau &amp; Plombierung</li>
+            <li>Sanierung &amp; Neubau</li>
+            <li>Schalter- &amp; Steckdosentausch</li>
+            <li>Fehlersuche</li>
+            <li>Brandmeldeanlagen</li>
+            <li>Videoüberwachung</li>
+            <li>Beleuchtung</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECHNER ============ -->
+<section class="section section--soft" id="rechner">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Ersparnis-Rechner</span>
+      <h2>Was bringt eine PV-Anlage Ihnen?</h2>
+      <p>Eine erste Orientierung in Sekunden. Die genaue Auslegung erhalten Sie in unserer kostenlosen Beratung.</p>
+    </div>
+    <div class="calc reveal">
+      <form class="calc__form" id="calcForm" onsubmit="return false">
+        <div class="field">
+          <label for="cons">Jahresverbrauch <output id="consOut">4.500 kWh</output></label>
+          <input type="range" id="cons" min="1500" max="15000" step="100" value="4500">
+        </div>
+        <div class="field">
+          <label for="roof">Nutzbare Dachfläche <output id="roofOut">40 m²</output></label>
+          <input type="range" id="roof" min="10" max="150" step="1" value="40">
+        </div>
+        <div class="field">
+          <label for="price">Strompreis <output id="priceOut">35 ct/kWh</output></label>
+          <input type="range" id="price" min="20" max="55" step="1" value="35">
+        </div>
+        <div class="field">
+          <label>Dachausrichtung</label>
+          <div class="seg" id="orient">
+            <button type="button" data-f="1" class="is-active">Süd</button>
+            <button type="button" data-f="0.85">Ost/West</button>
+            <button type="button" data-f="0.65">Nord</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="switch"><input type="checkbox" id="battery" checked><span></span> Mit Batteriespeicher</label>
+          <label class="switch"><input type="checkbox" id="ev"><span></span> Mit E-Auto (+2.500 kWh)</label>
+        </div>
+      </form>
+      <div class="calc__result">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" class="donut">
+            <circle cx="60" cy="60" r="50" class="donut__bg"/>
+            <circle cx="60" cy="60" r="50" class="donut__fg" id="donutFg"/>
+          </svg>
+          <div class="donut__label"><strong id="rAutark">0 %</strong><span>Autarkie</span></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>Anlagengröße</span><strong id="rKwp">–</strong></div>
+          <div class="kpi"><span>Jahresertrag</span><strong id="rYield">–</strong></div>
+          <div class="kpi kpi--hl"><span>Ersparnis / Jahr</span><strong id="rSave">–</strong></div>
+          <div class="kpi"><span>CO₂ eingespart / Jahr</span><strong id="rCo2">–</strong></div>
+        </div>
+        <div class="bars">
+          <h4>Kumulierte Ersparnis über 20 Jahre</h4>
+          <div class="bars__chart" id="barsChart"></div>
+        </div>
+        <p class="fine">Unverbindliche Schätzung: ca. 950 kWh/kWp Jahresertrag in Süddeutschland, 6 m² Dachfläche pro kWp, 3 % Strompreissteigerung p. a., 0,38 kg CO₂/kWh. Einspeisevergütung gemäß Ihren aktuellen Angaben auf der Website (8,2 ct/kWh bis 10 kWp, 7,1 ct/kWh darüber).</p>
+        <a href="#kontakt" class="btn btn--primary btn--block">Genaues Angebot anfordern</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABLAUF ============ -->
+<section class="section" id="ablauf">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">In 6 Schritten</span>
+      <h2>Ihr Weg zur eigenen Solaranlage</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step__n">1</span><div><h3>Anfrage</h3><p>Sie senden uns Informationen zu Ihrem Haus und Verbrauch über das Formular. Wir rufen innerhalb von 24 Stunden zurück.</p></div></li>
+      <li class="step reveal"><span class="step__n">2</span><div><h3>Beratung &amp; Angebot</h3><p>Kostenlose, unverbindliche Beratung und ein individuelles Angebot.</p></div></li>
+      <li class="step reveal"><span class="step__n">3</span><div><h3>Auftrag &amp; Netzanschluss</h3><p>Auftragsbestätigung und Anmeldung des Netzanschlusses.</p></div></li>
+      <li class="step reveal"><span class="step__n">4</span><div><h3>Montage</h3><p>Installation – in der Regel innerhalb einer Woche.</p></div></li>
+      <li class="step reveal"><span class="step__n">5</span><div><h3>Anmeldung</h3><p>Anmeldung beim Netzbetreiber und, falls nötig, Zählerwechsel.</p></div></li>
+      <li class="step reveal"><span class="step__n">6</span><div><h3>Monitoring</h3><p>Ertrag, Speicher und Verbrauch jederzeit per App im Blick.</p></div></li>
+    </ol>
+    <div class="feedin reveal">
+      <div>
+        <span class="eyebrow">Einspeisevergütung</span>
+        <h3>Überschuss wird vergütet</h3>
+        <p class="fine">Stand laut bisheriger Website. Die Sätze werden regelmäßig von der Bundesnetzagentur angepasst.</p>
+      </div>
+      <div class="feedin__rates">
+        <div><strong>8,2 ct</strong><span>pro kWh bis 10 kWp</span></div>
+        <div><strong>7,1 ct</strong><span>pro kWh über 10 kWp</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÜBER UNS ============ -->
+<section class="section section--dark about" id="ueber-uns">
+  <div class="container about__inner">
+    <div class="reveal">
+      <span class="eyebrow">Über uns</span>
+      <h2>Go Solar for a Better World</h2>
+      <p class="lead">KJ Solar ist ein Elektromeisterbetrieb mit langjähriger Erfahrung in Elektro- und Solartechnik.</p>
+    </div>
+    <div class="about__cards">
+      <article class="acard reveal"><h3>Unsere Kompetenz</h3><p>Wir arbeiten nach DIN-VDE-Normen und halten unser Team durch Schulungen und Webinare stets auf dem neuesten Stand.</p></article>
+      <article class="acard reveal"><h3>Unsere Vision</h3><p>Fossile Energieträger treiben den Klimawandel. Solarstrom auf Dächern von Wohn- und Gewerbegebäuden ist ein wichtiger Teil der Lösung.</p></article>
+      <article class="acard reveal"><h3>Unsere Mission</h3><p>Wir helfen Unternehmen und Hausbesitzern, saubere Energie zu nutzen und ihre Stromkosten zu senken – mit einem verlässlichen Ablauf und schneller, hochwertiger Montage.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container container--narrow">
+    <div class="section__head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Häufige Fragen</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Wie schnell erhalte ich eine Rückmeldung?</summary><p>Nach Ihrer Anfrage rufen wir Sie innerhalb von 24 Stunden zurück.</p></details>
+      <details><summary>Wie lange dauert die Montage?</summary><p>Die Installation erfolgt in der Regel innerhalb einer Woche.</p></details>
+      <details><summary>Arbeiten Sie nur im Raum München?</summary><p>Unser Sitz ist in Unterföhring bei München – wir sind aber deutschlandweit für Sie tätig.</p></details>
+      <details><summary>Kann ich die Anlage finanzieren?</summary><p>Ja, z. B. über den Solarkredit der SWK Bank. <a href="https://www.swkbank.de/solarkredit" target="_blank" rel="noopener">Mehr erfahren</a>.</p></details>
+      <details><summary>Brauche ich einen Batteriespeicher?</summary><p>Nicht zwingend – ein Speicher erhöht aber Ihren Eigenverbrauch deutlich, da Sie Sonnenstrom abends und nachts nutzen. Mit Backup-Box ist sogar Notstrom möglich.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="section section--soft" id="kontakt">
+  <div class="container contact">
+    <div class="contact__info reveal">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Kostenlose Beratung anfragen</h2>
+      <p>Erzählen Sie uns kurz von Ihrem Vorhaben – wir melden uns innerhalb von 24 Stunden.</p>
+      <ul class="contact__list">
+        <li><span>📍</span>Blumenstraße 30, 85774 Unterföhring</li>
+        <li><span>📞</span><a href="tel:+491782094276">+49 178 2094276</a></li>
+        <li><span>✉️</span><a href="mailto:info@kjsolar.de">info@kjsolar.de</a></li>
+        <li><span>🕗</span>Mo–Fr 8:00–17:00 Uhr</li>
+      </ul>
+      <a class="btn btn--whatsapp" href="https://wa.me/491782094276" target="_blank" rel="noopener">WhatsApp schreiben</a>
+    </div>
+    <form class="contact__form reveal" id="contactForm">
+      <div class="row">
+        <div class="field"><label for="cName">Name</label><input id="cName" name="name" required></div>
+        <div class="field"><label for="cPhone">Telefon</label><input id="cPhone" name="phone" type="tel"></div>
+      </div>
+      <div class="field"><label for="cMail">E-Mail</label><input id="cMail" name="email" type="email" required></div>
+      <div class="row">
+        <div class="field"><label for="cType">Interesse</label>
+          <select id="cType" name="interest">
+            <option>Photovoltaikanlage</option><option>Batteriespeicher</option><option>Wallbox / E-Mobilität</option><option>Elektrotechnik</option><option>Sonstiges</option>
+          </select>
+        </div>
+        <div class="field"><label for="cCons">Jahresverbrauch (kWh)</label><input id="cCons" name="consumption" type="number" min="0" placeholder="z. B. 4500"></div>
+      </div>
+      <div class="field"><label for="cMsg">Nachricht</label><textarea id="cMsg" name="message" rows="4" placeholder="Dachart, Ausrichtung, Wünsche …"></textarea></div>
+      <label class="consent"><input type="checkbox" required> Ich stimme der Verarbeitung meiner Daten gemäß <a href="https://www.kjsolar.de/datenschutz">Datenschutzerklärung</a> zu.</label>
+      <button class="btn btn--primary btn--block" type="submit">Anfrage senden</button>
+      <p class="fine" id="formNote">Das Formular öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <a href="#top" class="logo logo--light"><span>KJ<b>Solar</b></span></a>
+      <p>Ihr Elektromeisterbetrieb rund um Solar- und Elektrotechnik.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#rechner">Rechner</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="https://www.kjsolar.de/impressum">Impressum</a>
+      <a href="https://www.kjsolar.de/datenschutz">Datenschutz</a>
+    </div>
+  </div>
+  <div class="container footer__copy">© <span id="year"></span> KJ Solar · Unterföhring</div>
+</footer>
+
+<a href="https://wa.me/491782094276" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>
