@@ -198,61 +198,12 @@
     rebuild();
   }
 
-  /* ---------- Savings calculator ---------- */
-  const calc = $('#calcForm');
-  if (calc) {
-    const cons = $('#cons'), roof = $('#roof'), price = $('#price'), bat = $('#battery'), ev = $('#ev');
-    let orientF = 1;
-    $$('#orient button').forEach(b => b.addEventListener('click', () => {
-      $$('#orient button').forEach(x => x.classList.toggle('is-active', x === b)); orientF = +b.dataset.f; update();
-    }));
-    const donut = $('#donutFg'), C = 2 * Math.PI * 50, chart = $('#barsChart');
-    for (let i = 0; i < 20; i++) chart.appendChild(document.createElement('div'));
-
-    function update() {
-      const c = +cons.value + (ev.checked ? 2500 : 0), r = +roof.value, pr = +price.value / 100;
-      $('#consOut').textContent = fmt(+cons.value) + ' kWh';
-      $('#roofOut').textContent = r + ' m²';
-      $('#priceOut').textContent = price.value + ' ct/kWh';
-      // size: min(roof limit, ~1.3x consumption-based)
-      const kwpRoof = r / 6, kwpNeed = c / 1000 * 1.3;
-      const kwp = Math.max(1, Math.min(kwpRoof, Math.max(kwpNeed, 3)));
-      const yieldKwh = kwp * 950 * orientF;
-      // self-consumption share (rough heuristic)
-      const ratio = yieldKwh / c;
-      let selfShare = bat.checked ? Math.min(.9, .3 + .45 * Math.min(1, ratio)) : Math.min(.4, .18 + .2 * Math.min(1, ratio));
-      if (ev.checked) selfShare = Math.min(.92, selfShare + .05);
-      const selfUse = Math.min(c * selfShare, yieldKwh * (bat.checked ? .8 : .45));
-      const feed = Math.max(0, yieldKwh - selfUse);
-      const tariff = kwp <= 10 ? .082 : (10 * .082 + (kwp - 10) * .071) / kwp;
-      const save1 = selfUse * pr + feed * tariff;
-      const autark = Math.round(selfUse / c * 100);
-      $('#rKwp').textContent = fmt(kwp, 1) + ' kWp';
-      $('#rYield').textContent = fmt(Math.round(yieldKwh / 10) * 10) + ' kWh';
-      $('#rSave').textContent = '≈ ' + fmt(Math.round(save1 / 10) * 10) + ' €';
-      $('#rCo2').textContent = fmt(yieldKwh * .38 / 1000, 1) + ' t';
-      $('#rAutark').textContent = autark + ' %';
-      donut.style.strokeDashoffset = C * (1 - autark / 100);
-      // cumulative savings (3% price increase, 0.5% degradation)
-      let cum = 0; const vals = [];
-      for (let y = 0; y < 20; y++) { cum += save1 * Math.pow(1.03, y) * Math.pow(.995, y); vals.push(cum); }
-      const max = vals[19];
-      [...chart.children].forEach((d, i) => {
-        d.style.height = (vals[i] / max * 100) + '%';
-        d.dataset.t = `${T('Jahr')} ${i + 1}: ${fmt(Math.round(vals[i]))} €`;
-      });
-    }
-    [cons, roof, price, bat, ev].forEach(el => el.addEventListener('input', update));
-    document.addEventListener('langchange', update);
-    update();
-  }
-
   /* ---------- Contact form → mailto ---------- */
   const form = $('#contactForm');
   if (form) form.addEventListener('submit', e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const body = `Name: ${d.name}\nTelefon: ${d.phone || '-'}\nE-Mail: ${d.email}\nInteresse: ${d.interest}\nJahresverbrauch: ${d.consumption || '-'} kWh\n\n${d.message || ''}`;
+    const body = `Name: ${d.name}\nTelefon: ${d.phone || '-'}\nE-Mail: ${d.email}\nInteresse: ${d.interest}\nPLZ / Ort: ${d.place || '-'}\n\n${d.message || ''}`;
     location.href = `mailto:info@kjsolar.de?subject=${encodeURIComponent('Beratungsanfrage: ' + d.interest)}&body=${encodeURIComponent(body)}`;
     $('#formNote').textContent = T('Vielen Dank! Ihr E-Mail-Programm wurde geöffnet – bitte senden Sie die Nachricht ab.');
   });
